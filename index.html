@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Toolkit - AI-Powered & Utility Tools</title>
+
+    <!-- Step 2: CSS Styles -->
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #ffffff;
+            --text-color: #333;
+            --light-gray: #f4f4f7;
+            --border-color: #dee2e6;
+            --info-color: #17a2b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--text-color); background-color: var(--secondary-color); }
+        header { background-color: var(--secondary-color); box-shadow: 0 2px 4px rgba(0,0,0,0.05); padding: 1rem 5%; position: sticky; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        nav .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); text-decoration: none; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 500; transition: color 0.3s ease; }
+        nav ul li a:hover { color: var(--primary-color); }
+        main { padding: 2rem 5%; min-height: calc(100vh - 150px); }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hero { text-align: center; padding: 4rem 1rem; background-color: var(--light-gray); border-radius: 8px; margin: 0 auto 3rem auto; max-width: 1200px;}
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; color: #555; }
+        .cta-button { background-color: var(--primary-color); color: var(--secondary-color); padding: 0.8rem 1.6rem; border-radius: 5px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; transition: background-color 0.3s ease; }
+        .cta-button:hover { background-color: #0056b3; }
+        .cta-button:disabled { background-color: #aaa; cursor: not-allowed; }
+        h1, h2 { color: #333; }
+        h2 { text-align: center; margin-bottom: 2rem; font-size: 2rem; }
+        .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto;}
+        .tool-card { background: var(--secondary-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
+        .tool-card:hover { transform: translateY(-5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .tool-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .tool-card h3 { margin-bottom: 0.5rem; color: var(--primary-color); }
+        .tool-categories {max-width: 1200px; margin: 0 auto;}
+        .tool-categories .tool-category { margin-bottom: 3rem; }
+        .tool-categories h2 { text-align: left; border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        .content-container { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--light-gray); border-radius: 8px; }
+        #contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        #contact-form input, #contact-form textarea { width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem; }
+        footer { text-align: center; padding: 2rem; margin-top: 2rem; background: var(--light-gray); }
+        footer a { color: var(--primary-color); text-decoration: none; }
+        .tool-interface-wrapper { max-width: 900px; margin: 0 auto; padding: 2rem; background: var(--light-gray); border-radius: 8px; }
+        .tool-interface-wrapper a.back-to-tools { display: inline-block; margin-bottom: 1.5rem; color: var(--primary-color); text-decoration: none; font-weight: bold; }
+        .tool-interface-wrapper h1 { text-align: center; margin-bottom: 2rem; }
+        .io-container { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 1.5rem; }
+        @media(min-width: 768px) { .io-container { grid-template-columns: 1fr 1fr; } }
+        .tool-interface-wrapper textarea, .tool-interface-wrapper input[type="text"], .tool-interface-wrapper input[type="file"], .tool-interface-wrapper input[type="number"], .tool-interface-wrapper select { width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem; margin-bottom: 0.5rem; }
+        .tool-interface-wrapper textarea { height: 200px; resize: vertical; }
+        .output-box { background: var(--secondary-color); border: 1px solid var(--border-color); padding: 1rem; border-radius: 5px; min-height: 200px; white-space: pre-wrap; word-wrap: break-word; position: relative; }
+        .options { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; align-items: center; }
+        .upload-area { border: 2px dashed var(--border-color); border-radius: 8px; padding: 2rem; text-align: center; cursor: pointer; background-color: var(--secondary-color); position: relative; }
+        .upload-area:hover { border-color: var(--primary-color); }
+        .upload-area input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        #image-preview { max-width: 100%; max-height: 150px; margin-top: 1rem; }
+        .placeholder-text { color: #888; text-align: center; padding-top: 80px; }
+        .simulation-note { font-size: 0.8rem; text-align: center; color: var(--info-color); padding: 5px; background-color: #e2f3f5; border-radius: 4px; position: absolute; bottom: 5px; left: 5px; right: 5px; }
+        #qr-code-container { display: flex; justify-content: center; align-items: center; padding: 1rem; background: white; border-radius: 5px; min-height: 220px; }
+        @media(max-width: 768px) { nav ul { display: none; } .hero h1 { font-size: 2.5rem; } main { padding: 1.5rem 3%; } }
+    </style>
+</head>
+<body>
+
+    <!-- Step 1: HTML Skeleton -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">Smart Toolkit 🤖</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="page"></section>
+        <section id="tools" class="page"></section>
+        <section id="tool-page-container" class="page"></section>
+        <section id="about" class="page">
+            <div class="content-container">
+                <h1>About Smart Toolkit</h1>
+                <p>Smart Toolkit ka maqsad logon ko zyada productive banane ke liye ek جامع, all-in-one platform faraham karna hai. Aisi dunya mein jahan be-shumar single-purpose websites hain, hum rozmarra ke digital kamon ke liye ek wahid, qabil-e-aitmad, aur tez "smart toolkit" banana chahte thay.</p>
+            </div>
+        </section>
+        <section id="contact" class="page">
+            <div class="content-container">
+                <h1>Contact Us</h1>
+                <p>Koi sawal, tajweez, ya feedback hai? Hum aapse sunna pasand karenge!</p>
+                <form id="contact-form">
+                    <input type="text" name="name" placeholder="Aap ka Naam" required>
+                    <input type="email" name="email" placeholder="Aap ka Email" required>
+                    <textarea name="message" rows="5" placeholder="Aap ka Paigham" required></textarea>
+                    <button type="submit" class="cta-button">Paigham Bhejein</button>
+                </form>
+            </div>
+        </section>
+        <section id="privacy" class="page">
+             <div class="content-container">
+                <h1>Privacy Policy</h1>
+                <p>Aapki privacy hamare liye ahem hai. Smart Toolkit ki policy hai ke hum apni website par aapse jama ki gayi kisi bhi malumat ke hawale se aapki privacy ka ehtaram karein.</p>
+             </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Smart Toolkit. All rights reserved.</p>
+        <a href="#privacy">Privacy Policy</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+    
+    <!-- Step 3: JavaScript Logic -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tools = {
+            'ai-tools': [{ id: 'ai-text-generator', name: 'AI Text Generator', icon: '✨', desc: 'AI se text generate karein.' }, { id: 'image-generator', name: 'Image Generator', icon: '🎨', desc: 'Text se tasaveer banayein.' }, { id: 'code-assistant', name: 'Code Assistant', icon: '💻', desc: 'Apne code mein madad lein.' }, { id: 'content-rewriter', name: 'Content Rewriter', icon: '✍️', desc: 'Apne content ko dobara likhein.' }],
+            'text-tools': [{ id: 'word-counter', name: 'Word Counter', icon: '🔢', desc: 'Alfaz aur huroof ginein.' }, { id: 'case-converter', name: 'Case Converter', icon: '🔄', desc: 'Text ka case tabdeel karein.' }, { id: 'text-summarizer', name: 'Text Summarizer', icon: '📚', desc: 'Lambe text ka khulasa karein.' }, { id: 'grammar-checker', name: 'Grammar Checker', icon: '✔️', desc: 'Ghaltiyan check karein.' }],
+            'image-tools': [{ id: 'image-compressor', name: 'Image Compressor', icon: '🗜️', desc: 'Image file size kam karein.' }, { id: 'format-converter', name: 'Format Converter', icon: '↔️', desc: 'Image formats convert karein.' }, { id: 'background-remover', name: 'Background Remover', icon: '🖼️', desc: 'Tasveer ka background hatayein.' }, { id: 'resize-tool', name: 'Resize Tool', icon: '📏', desc: 'Tasaveer ko resize karein.' }],
+            'pdf-tools': [{ id: 'pdf-to-word', name: 'PDF to Word', icon: '🔄', desc: 'PDF ko Word mein convert karein.' }, { id: 'word-to-pdf', name: 'Word to PDF', icon: '🔄', desc: 'Word ko PDF mein convert karein.' }, { id: 'pdf-compressor', name: 'PDF Compressor', icon: '🗜️', desc: 'PDF files ko compress karein.' }, { id: 'pdf-merger', name: 'PDF Merger', icon: '➕', desc: 'PDF files ko merge karein.' }],
+            'utility-tools': [{ id: 'currency-converter', name: 'Currency Converter', icon: '💱', desc: 'Currencies convert karein.' }, { id: 'password-generator', name: 'Password Generator', icon: '🔒', desc: 'Mehfooz passwords banayein.' }, { id: 'qr-code-generator', name: 'QR Code Generator', icon: '📱', desc: 'QR codes banayein.' }, { id: 'unit-converter', name: 'Unit Converter', icon: '📐', desc: 'Mukhtalif units convert karein.' }]
+        };
+
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('nav a, footer a');
+        const toolPageContainer = document.getElementById('tool-page-container');
+
+        function showPage(pageId) { pages.forEach(p => p.classList.remove('active')); document.getElementById(pageId)?.classList.add('active'); window.scrollTo(0, 0); }
+        function handleNav(e) { e.preventDefault(); const pageId = e.currentTarget.getAttribute('href').substring(1); history.pushState(null, '', `#${pageId}`); showPage(pageId); }
+        navLinks.forEach(link => link.addEventListener('click', handleNav));
+        function handleLocationChange() { const hash = location.hash.substring(1) || 'home'; if (hash.startsWith('tool/')) { const toolId = hash.replace('tool/', ''); const toolData = Object.values(tools).flat().find(t => t.id === toolId); if(toolData) openToolPage(toolData); } else { showPage(hash); } }
+        window.addEventListener('popstate', handleLocationChange);
+
+        function populateTools() {
+            document.getElementById('home').innerHTML = `<div class="hero"><h1>The Ultimate AI-Powered Toolkit</h1><p>Apni productivity barhayein hamare AI-powered aur utility tools ke sath.</p><a href="#tools" class="cta-button">Shuru Karein</a></div><h2>Popular Tools</h2><div class="tool-grid" id="popular-tools-grid"></div>`;
+            document.querySelector('#home .cta-button').addEventListener('click', handleNav);
+            document.getElementById('tools').innerHTML = `<h1>Tamam Tools</h1><div class="tool-categories"><div class="tool-category"><h2>🤖 AI Tools</h2><div class="tool-grid" id="ai-tools"></div></div><div class="tool-category"><h2>📝 Text Tools</h2><div class="tool-grid" id="text-tools"></div></div><div class="tool-category"><h2>🖼️ Image Tools</h2><div class="tool-grid" id="image-tools"></div></div><div class="tool-category"><h2>📄 PDF Tools</h2><div class="tool-grid" id="pdf-tools"></div></div><div class="tool-category"><h2>⚡ Utility Tools</h2><div class="tool-grid" id="utility-tools"></div></div></div>`;
+            for (const categoryId in tools) { const container = document.getElementById(categoryId); if (container) tools[categoryId].forEach(tool => container.appendChild(createToolCard(tool))); }
+            const popularGrid = document.getElementById('popular-tools-grid');
+            [tools['ai-tools'][0], tools['text-tools'][0], tools['image-tools'][0], tools['utility-tools'][2]].forEach(tool => popularGrid.appendChild(createToolCard(tool)));
+        }
+
+        function createToolCard(tool) {
+            const card = document.createElement('div');
+            card.className = 'tool-card';
+            card.innerHTML = `<div class="icon">${tool.icon}</div><h3>${tool.name}</h3><p>${tool.desc}</p>`;
+            card.addEventListener('click', () => { history.pushState(null, '', `#tool/${tool.id}`); openToolPage(tool); });
+            return card;
+        }
+
+        function openToolPage(tool) {
+            toolPageContainer.innerHTML = getToolInterfaceHTML(tool);
+            showPage('tool-page-container');
+            document.querySelector('.back-to-tools')?.addEventListener('click', handleNav);
+            activateToolScript(tool.id);
+        }
+        
+        function getToolInterfaceHTML(tool) {
+            const baseHTML = (inputHTML, outputHTML, optionsHTML = '') => `<div class="tool-interface-wrapper"><a href="#tools" class="back-to-tools">&larr; Sabhi Tools</a><h1>${tool.icon} ${tool.name}</h1><div class="io-container"><div class="input-container"><h2>Input</h2>${inputHTML}</div><div class="output-container"><h2>Output</h2>${outputHTML}</div></div>${optionsHTML ? `<div class="options">${optionsHTML}</div>` : ''}</div>`;
+            const simulationNote = `<div class="simulation-note">Note: Yeh ek simulated response hai. Asal functionality ke liye backend zaroori hai.</div>`;
+            const placeholder = (text, addNote = false) => `<div class="output-box placeholder-text">${text}${addNote ? simulationNote : ''}</div>`;
+            const fileInput = (id, accept) => `<div class="upload-area"><input type="file" id="${id}" accept="${accept}" /><span id="${id}-label">File select karein ya yahan drag karein</span><img id="image-preview" style="display:none;"/></div>`;
+            switch(tool.id) {
+                case 'ai-text-generator': return baseHTML(`<textarea id="prompt-input" placeholder="Jaise ke, 'space travel par ek short poem likho'"></textarea>`, placeholder('AI ka jawab yahan zahir hoga.', true), `<button id="process-btn" class="cta-button">Generate</button>`);
+                case 'image-generator': return baseHTML(`<textarea id="prompt-input" placeholder="Jaise ke, 'a horse on the moon, photorealistic'"></textarea>`, placeholder('AI se bani tasveer yahan zahir hogi.', true), `<button id="process-btn" class="cta-button">Generate</button>`);
+                case 'code-assistant': return baseHTML(`<textarea id="prompt-input" placeholder="Jaise ke, 'javascript mein array sort karne ka function'"></textarea>`, placeholder('AI se bana code yahan zahir hoga.', true), `<button id="process-btn" class="cta-button">Generate</button>`);
+                case 'content-rewriter': return baseHTML(`<textarea id="text-input" placeholder="Yahan apna content paste karein..."></textarea>`, placeholder('Dobara likha gaya content yahan zahir hoga.', true), `<button id="process-btn" class="cta-button">Rewrite</button>`);
+                case 'text-summarizer': return baseHTML(`<textarea id="text-input" placeholder="Summarize karne ke liye lamba text paste karein..."></textarea>`, placeholder('Khulasa yahan zahir hoga.', true), `<button id="process-btn" class="cta-button">Summarize</button>`);
+                case 'grammar-checker': return baseHTML(`<textarea id="text-input" placeholder="Check karne ke liye text paste karein..."></textarea>`, placeholder('Check kiya gaya text yahan zahir hoga.', true), `<button id="process-btn" class="cta-button">Check Grammar</button>`);
+                case 'word-counter': return baseHTML(`<textarea id="wc-input" placeholder="Yahan apna text paste karein..."></textarea>`, `<div id="wc-output" class="output-box"></div>`);
+                case 'case-converter': return baseHTML(`<textarea id="cc-input" placeholder="Yahan apna text paste karein..."></textarea>`, `<textarea id="cc-output" class="output-box" readonly></textarea>`, `<button class="cta-button" data-case="upper">UPPER</button><button class="cta-button" data-case="lower">lower</button><button class="cta-button" data-case="sentence">Sentence</button><button class="cta-button" data-case="title">Title</button>`);
+                case 'image-compressor': return baseHTML(fileInput('file-input', 'image/jpeg,image/png'), `<div id="image-output" class="output-box"></div>`, `<label>Quality: <span id="quality-val">80</span>%</label><input type="range" id="quality-slider" min="10" max="100" value="80"><button id="process-btn" class="cta-button" disabled>Compress</button>`);
+                case 'format-converter': return baseHTML(fileInput('file-input', 'image/*'), `<div id="image-output" class="output-box"></div>`, `<label>Convert to:</label><select id="format-select"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WEBP</option></select><button id="process-btn" class="cta-button" disabled>Convert</button>`);
+                case 'background-remover': return baseHTML(fileInput('file-input', 'image/*'), placeholder('Background ke baghair tasveer yahan zahir hogi.', true), `<button id="process-btn" class="cta-button" disabled>Remove Background</button>`);
+                case 'resize-tool': return baseHTML(fileInput('file-input', 'image/*'), `<div id="image-output" class="output-box"></div>`, `<input type="number" id="width-input" placeholder="Width (px)"> <input type="number" id="height-input" placeholder="Height (px)"><button id="process-btn" class="cta-button" disabled>Resize</button>`);
+                case 'pdf-to-word': return baseHTML(fileInput('file-input', '.pdf'), placeholder('Word file yahan download ke liye ayegi.', true), `<button id="process-btn" class="cta-button" disabled>Convert</button>`);
+                case 'word-to-pdf': return baseHTML(fileInput('file-input', '.doc,.docx'), placeholder('PDF file yahan download ke liye ayegi.', true), `<button id="process-btn" class="cta-button" disabled>Convert</button>`);
+                case 'pdf-compressor': return baseHTML(fileInput('file-input', '.pdf'), placeholder('Compressed PDF yahan download ke liye ayegi.', true), `<button id="process-btn" class="cta-button" disabled>Compress</button>`);
+                case 'pdf-merger': return baseHTML(fileInput('file-input', '.pdf'), placeholder('Merged PDF yahan download ke liye ayegi.', true), `<button id="process-btn" class="cta-button" disabled>Merge</button>`);
+                case 'currency-converter': return baseHTML(`<input type="number" id="cc-amount" value="1"><select id="cc-from"></select>`, `<div id="cc-output" class="output-box"></div>`, `<select id="cc-to"></select>`);
+                case 'password-generator': return baseHTML(`<form id="pg-form"><label>Length: <span id="pg-length-val">12</span></label><input type="range" id="pg-length" min="6" max="30" value="12" style="width: 100%;"><br><br><input type="checkbox" id="pg-upper" checked> <label for="pg-upper">Uppercase</label><br><input type="checkbox" id="pg-lower" checked> <label for="pg-lower">Lowercase</label><br><input type="checkbox" id="pg-numbers" checked> <label for="pg-numbers">Numbers</label><br><input type="checkbox" id="pg-symbols"> <label for="pg-symbols">Symbols</label></form>`, `<div id="pg-output" class="output-box" style="font-family: monospace; font-size: 1.2rem; cursor: pointer; text-align: center;" title="Copy karne ke liye click karein"></div>`, `<button id="pg-generate" class="cta-button">Generate</button>`);
+                case 'qr-code-generator': return baseHTML(`<input type="text" id="qr-input" placeholder="URL ya text enter karein">`, `<div id="qr-code-container"></div>`);
+                case 'unit-converter': return baseHTML(`<input type="number" id="uc-input" value="1"><select id="uc-category"></select><select id="uc-from"></select>`, `<div id="uc-output" class="output-box"></div>`, `<select id="uc-to"></select>`);
+                default: return `<div class="tool-interface-wrapper"><h2>Tool not found</h2></div>`;
+            }
+        }
+        
+        function activateToolScript(toolId) {
+            const simulatedTools=['ai-text-generator','image-generator','code-assistant','content-rewriter','text-summarizer','grammar-checker','background-remover','pdf-to-word','word-to-pdf','pdf-compressor','pdf-merger'];if(simulatedTools.includes(toolId)){const p=document.getElementById('process-btn'),o=document.querySelector('.output-box'),f=document.getElementById('file-input');if(f)f.addEventListener('change',e=>{if(e.target.files[0]){document.getElementById('file-input-label').textContent=e.target.files[0].name;p.disabled=false}});p.addEventListener('click',()=>{o.innerHTML=`<div class="placeholder-text">Processing...</div>`;setTimeout(()=>{let r='';if(toolId==='ai-text-generator')r=`<p>Yeh AI se generate kiya gaya ek sample text hai.</p>`;else if(toolId==='image-generator')r=`<img src="https://via.placeholder.com/300x200.png?text=Simulated+Image" style="max-width:100%;"><p>Yeh ek sample tasveer hai.</p>`;else if(['pdf-to-word','word-to-pdf','pdf-compressor','pdf-merger','background-remover'].includes(toolId))r=`<p>Aapki file tayar hai!</p><a href="#" class="cta-button" onclick="alert('Yeh sirf ek demo download hai!'); return false;">Download Sample File</a>`;else r=`<p>Yeh aapke text ka behtar, process kiya gaya version hai. (Sample)</p>`;o.innerHTML=r+`<div class="simulation-note">Note: Yeh ek simulated response hai.</div>`},1500)})}
+            if(toolId==='word-counter'){const i=document.getElementById('wc-input'),o=document.getElementById('wc-output');i.addEventListener('input',()=>{const t=i.value,w=t.trim()===''?0:t.trim().split(/\s+/).length;o.innerHTML=`<strong>Alfaz:</strong> ${w}<br><strong>Huroof:</strong> ${t.length}<br><strong>Lines:</strong> ${t.split(/\r\n|\r|\n/).length}`})}
+            if(toolId==='case-converter'){document.querySelectorAll('.options button').forEach(b=>{b.addEventListener('click',e=>{const t=document.getElementById('cc-input').value,o=document.getElementById('cc-output');switch(e.target.dataset.case){case'upper':o.value=t.toUpperCase();break;case'lower':o.value=t.toLowerCase();break;case'sentence':o.value=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase());break;case'title':o.value=t.toLowerCase().split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');break}})}) }
+            if(['image-compressor','format-converter','resize-tool'].includes(toolId)){const f=document.getElementById('file-input'),p=document.getElementById('image-preview'),b=document.getElementById('process-btn'),o=document.getElementById('image-output');let orgF=null;f.addEventListener('change',e=>{orgF=e.target.files[0];if(orgF){document.getElementById('file-input-label').textContent=orgF.name;p.src=URL.createObjectURL(orgF);p.style.display='block';b.disabled=false}});b.addEventListener('click',()=>{if(!orgF)return;const r=new FileReader();r.onload=e=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),x=c.getContext('2d');let w=i.width,h=i.height,q=0.8,fmt=orgF.type,fn='processed';if(toolId==='resize-tool'){w=document.getElementById('width-input').value||i.width;h=document.getElementById('height-input').value||i.height;fn=`resized_${orgF.name}`}if(toolId==='image-compressor'){q=document.getElementById('quality-slider').value/100;fmt='image/jpeg';fn=`compressed_${orgF.name.split('.')[0]}.jpg`}if(toolId==='format-converter'){fmt=document.getElementById('format-select').value;fn=`converted_${orgF.name.split('.')[0]}.${fmt.split('/')[1]}`}c.width=w;c.height=h;x.drawImage(i,0,0,w,h);const d=c.toDataURL(fmt,q);o.innerHTML=`<img src="${d}" style="max-width:100%;"><br><p>Original: ${(orgF.size/1024).toFixed(2)} KB</p><p>New: ${(d.length*0.75/1024).toFixed(2)} KB</p><a href="${d}" download="${fn}" class="cta-button">Download</a>`};i.src=e.target.result};r.readAsDataURL(orgF)});if(toolId==='image-compressor')document.getElementById('quality-slider').addEventListener('input',e=>document.getElementById('quality-val').textContent=e.target.value)}
+            if(toolId==='password-generator'){const l=document.getElementById('pg-length'),v=document.getElementById('pg-length-val'),o=document.getElementById('pg-output'),g=document.getElementById('pg-generate');const gen=()=>{let c='';if(document.getElementById('pg-upper').checked)c+='ABCDEFGHIJKLMNPQRSTUVWXYZ';if(document.getElementById('pg-lower').checked)c+='abcdefghijkmnopqrstuvwxyz';if(document.getElementById('pg-numbers').checked)c+='123456789';if(document.getElementById('pg-symbols').checked)c+='!@#$%^&*';if(!c){o.textContent='Select option';return}let p='';for(let i=0;i<l.value;i++)p+=c.charAt(Math.floor(Math.random()*c.length));o.textContent=p};l.addEventListener('input',()=>v.textContent=l.value);g.addEventListener('click',gen);o.addEventListener('click',()=>{if(o.textContent.length>5)navigator.clipboard.writeText(o.textContent).then(()=>alert('Password copy ho gaya!'))});gen()}
+            if(toolId==='qr-code-generator'){const i=document.getElementById('qr-input'),c=document.getElementById('qr-code-container');const mq=()=>{c.innerHTML='';if(i.value)new QRCode(c,{text:i.value,width:200,height:200});else c.innerHTML='<div class="placeholder-text" style="padding:0;">QR code yahan ayega.</div>'};i.addEventListener('input',mq);mq()}
+            if(toolId==='currency-converter'){const a=document.getElementById('cc-amount'),f=document.getElementById('cc-from'),t=document.getElementById('cc-to'),o=document.getElementById('cc-output'),c={"USD":"US Dollar","EUR":"Euro","PKR":"Pakistani Rupee","INR":"Indian Rupee","GBP":"British Pound","JPY":"Japanese Yen","CAD":"Canadian Dollar","AED":"UAE Dirham","SAR":"Saudi Riyal"};Object.keys(c).forEach(k=>{f.innerHTML+=`<option value="${k}">${k}</option>`;t.innerHTML+=`<option value="${k}">${k}</option>`});f.value="USD";t.value="PKR";async function conv(){o.textContent='Calculating...';try{const r=await fetch(`https://api.exchangerate-api.com/v4/latest/${f.value}`),d=await r.json();o.textContent=`${a.value} ${f.value} = ${(a.value*d.rates[t.value]).toFixed(2)} ${t.value}`}catch(e){o.textContent='Error.'}}[a,f,t].forEach(el=>el.addEventListener('change',conv));conv()}
+            if(toolId==='unit-converter'){const u={Length:{Meter:1,Kilometer:1000,Mile:1609.34,Foot:0.3048},Mass:{Kilogram:1,Gram:0.001,Pound:0.453592}};const c=document.getElementById('uc-category'),f=document.getElementById('uc-from'),t=document.getElementById('uc-to'),i=document.getElementById('uc-input'),o=document.getElementById('uc-output');Object.keys(u).forEach(k=>c.innerHTML+=`<option>${k}</option>`);function pop(){f.innerHTML='';t.innerHTML='';Object.keys(u[c.value]).forEach(k=>{f.innerHTML+=`<option>${k}</option>`;t.innerHTML+=`<option>${k}</option>`});conv()}function conv(){o.textContent=`${(i.value*u[c.value][f.value]/u[c.value][t.value]).toFixed(4)} ${t.value}`}[c,i,f,t].forEach(el=>el.addEventListener('input',conv));pop()}
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', e => { e.preventDefault(); alert('Aapka paigham mosool ho gaya! (Demo)'); e.target.reset(); });
+        populateTools();
+        handleLocationChange();
+    });
+    </script>
+
+</body>
+</html>
